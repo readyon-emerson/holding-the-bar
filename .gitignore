@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
+localstack/nginx/html/
+.kubeconfig
+.ready
+node_modules/
+cluster/argocd/.git/
+.DS_Store

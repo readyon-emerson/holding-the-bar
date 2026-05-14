@@ -1,0 +1,54 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: iam,sts,s3
+      DEBUG: ${DEBUG:-0}
+      LS_LOG: warn
+      PERSISTENCE: 0
+    networks:
+      irsa-net:
+        aliases:
+          - localstack
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      retries: 10
+
+  oidc:
+    image: nginx:1.27-alpine
+    container_name: oidc
+    volumes:
+      - ./localstack/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./localstack/nginx/html:/usr/share/nginx/html:ro
+    networks:
+      irsa-net:
+        aliases:
+          - oidc
+          - oidc.irsa.local
+
+  tools:
+    build: ./localstack/tools
+    container_name: tools
+    depends_on:
+      localstack:
+        condition: service_healthy
+      oidc:
+        condition: service_started
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/workspace
+    working_dir: /workspace
+    networks:
+      - irsa-net
+    command: ["bash", "-c", "./localstack/tools/bootstrap.sh"]
+    stdin_open: true
+    tty: true
+
+networks:
+  irsa-net:
+    external: true
+    name: irsa-net

@@ -1,0 +1,10 @@
+{
+  "name": "irsa-node",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.620.0"
+  }
+}
