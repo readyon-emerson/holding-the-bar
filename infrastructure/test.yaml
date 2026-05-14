@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+    argocd.argoproj.io/tracking-id: root:apps/Deployment:default/go
+  labels:
+    app: go
+  name: go
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go
+  template:
+    metadata:
+      labels:
+        app: go
+    spec:
+      containers:
+        - env:
+            - name: AWS_REGION
+              value: us-east-1
+            - name: AWS_ENDPOINT_URL
+              value: http://localstack:4566
+            - name: QUEUE_URL
+              value: http://localstack:4566/000000000000/jobs
+            - name: BUCKET
+              value: irsa-pipeline
+          image: irsa-go:dev
+          imagePullPolicy: IfNotPresent
+          name: go
+      serviceAccountName: go-sa
