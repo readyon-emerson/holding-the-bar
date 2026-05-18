@@ -21,3 +21,8 @@ variable "apps" {
   type        = list(string)
   default     = ["node", "go", "python"]
 }
+
+variable "queue_name" {
+  type = string
+  default = "app-queue"
+}

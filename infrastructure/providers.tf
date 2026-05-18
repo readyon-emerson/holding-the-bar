@@ -21,5 +21,6 @@ provider "aws" {
     iam = "http://localstack:4566"
     sts = "http://localstack:4566"
     s3  = "http://localstack:4566"
+    sqs = "http://localstack:4566"
   }
 }

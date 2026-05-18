@@ -5,7 +5,7 @@ services:
     ports:
       - "4566:4566"
     environment:
-      SERVICES: iam,sts,s3
+      SERVICES: iam,sts,s3,sqs
       DEBUG: ${DEBUG:-0}
       LS_LOG: warn
       PERSISTENCE: 0
